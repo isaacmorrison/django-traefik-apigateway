@@ -1,0 +1,29 @@
+http:
+  routers:
+    frontend:
+      rule: PathPrefix(`/`)
+      entryPoints:
+        - web
+      service: frontend
+      priority: 10
+
+    backend:
+      rule: PathPrefix(`/api`) || PathPrefix(`/admin`)
+      entryPoints:
+        - web
+      service: backend
+      priority: 20
+
+  services:
+    frontend:
+      loadBalancer:
+        servers:
+          - url: ${FRONTEND_INTERNAL_URL}
+
+    backend:
+      loadBalancer:
+        servers:
+          - url: ${BACKEND_INTERNAL_URL}
+
+serversTransport:
+  insecureSkipVerify: true

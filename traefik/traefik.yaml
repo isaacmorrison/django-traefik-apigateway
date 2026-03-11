@@ -1,0 +1,22 @@
+entryPoints:
+  web:
+    address: ":80"
+  dashboard:
+    address: ":8080"
+
+providers:
+  file:
+    filename: "/etc/traefik/dynamic/dynamic.yml"
+    watch: true
+
+log:
+  level: INFO
+
+accessLog: {}
+
+api:
+  dashboard: true
+  insecure: false
+
+ping:
+  entryPoint: web
